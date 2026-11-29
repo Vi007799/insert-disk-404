@@ -1,16 +1,20 @@
-const CACHE = "disk404-v1";
-const OFFLINE_URL = "/__offline-404"; // a URL that does not exist, so it returns the real 404 page
+// Offline support. Online requests always go to the network, so a missing page stays a real HTTP 404.
+const CACHE = "disk404-v2"; // bump this number before each final deploy
+const PAGES = ["/", "/about", "/map"]; // keep in sync with src/lib/routes.ts
+const OFFLINE_URL = "/__offline-404"; // not a real route: the server answers it with the 404 page
+const ASSET = /(?:\/_next\/static\/|\/icon\.svg)[^"'\s\\)<>]*/g;
+const isAsset = (p) => p.startsWith("/_next/static/") || p === "/icon.svg";
 
 async function precache() {
   const cache = await caches.open(CACHE);
-  const assets = new Set(["/favicon.ico"]);
-  for (const path of ["/", OFFLINE_URL]) {
-    const res = await fetch(path, { cache: "reload" });
-    await cache.put(path, res.clone()); // the 404 response is stored as a 404
-    const html = await res.text();
-    for (const m of html.matchAll(/\/_next\/static\/[^"'\s\\)<>]+/g)) {
-      assets.add(m[0].replace(/&amp;/g, "&"));
-    }
+  const assets = new Set();
+  for (const path of [...PAGES, OFFLINE_URL]) {
+    try {
+      const res = await fetch(path, { cache: "reload" });
+      await cache.put(path, res.clone()); // the 404 is stored as a 404
+      const html = await res.text();
+      for (const m of html.matchAll(ASSET)) assets.add(m[0].replace(/&amp;/g, "&"));
+    } catch {}
   }
   await Promise.all(
     [...assets].map(async (a) => {
@@ -45,10 +49,10 @@ self.addEventListener("fetch", (e) => {
     e.respondWith(
       (async () => {
         try {
-          return await fetch(req); // online: the real response, including real 404s
+          return await fetch(req);
         } catch {
           const cache = await caches.open(CACHE);
-          const key = url.pathname === "/" ? "/" : OFFLINE_URL;
+          const key = PAGES.includes(url.pathname) ? url.pathname : OFFLINE_URL;
           return (await cache.match(key, { ignoreVary: true })) || Response.error();
         }
       })()
@@ -56,7 +60,7 @@ self.addEventListener("fetch", (e) => {
     return;
   }
 
-  if (url.pathname.startsWith("/_next/static/") || url.pathname === "/favicon.ico") {
+  if (isAsset(url.pathname)) {
     e.respondWith(
       (async () => {
         const cache = await caches.open(CACHE);
