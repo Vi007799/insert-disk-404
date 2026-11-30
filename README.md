@@ -57,7 +57,7 @@ Built with Next.js and React. All artwork is original pixel art drawn in code. S
 ## AI disclosure
 
 - Claude: design, code, UI, and brainstorming.
-- ChatGPT: design brainstorming.
+- ChatGPT: design brainstorming and modifications.
 
 ## Team
 
