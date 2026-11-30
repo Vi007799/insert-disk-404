@@ -1,25 +1,24 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { usePath } from "../lib/usePath";
 import "./desk.css";
 
 type Id = "calendar" | "mug" | "floppy" | "keyboard" | "plant";
-type Clue = { name: string; frag: string; clue: string; hint: string; look: [number, number] };
+type Clue = { name: string; frag: string; clue: string; hint: string };
 
 const CLUES: Record<Id, Clue> = {
-  calendar: { name: "calendar", frag: "WE LEFT", look: [-3, -2],
+  calendar: { name: "calendar", frag: "WE LEFT",
     clue: `EVERY DAY IS CROSSED OUT BUT ONE, CIRCLED IN RED. BESIDE IT: “WE LEFT”.`,
     hint: "LOOK AT THE DAY THAT WAS NEVER CROSSED OUT." },
-  mug: { name: "mug", frag: "THE LIGHT", look: [-2, 3],
+  mug: { name: "mug", frag: "THE LIGHT",
     clue: `THE COFFEE IS 29 YEARS OLD AND STILL WARM. I DON’T KNOW WHY. THE STICKY NOTE SAYS “THE LIGHT”.`,
     hint: "TRY THE THING THAT IS STILL WARM." },
-  floppy: { name: "floppy disk", frag: "ON FOR", look: [3, 3],
+  floppy: { name: "floppy disk", frag: "ON FOR",
     clue: `DISK 404, LABELLED IN CRAYON: “ON FOR”.`,
     hint: "SOMEONE LABELLED A DISK IN CRAYON." },
-  keyboard: { name: "keyboard", frag: "WHOEVER", look: [0, 3],
+  keyboard: { name: "keyboard", frag: "WHOEVER",
     clue: `ONE KEY IS WORN SMOOTH. UNDER IT, A FOLDED NOTE: “WHOEVER”.`,
     hint: "ONE KEY WAS PRESSED MORE THAN THE REST." },
-  plant: { name: "plant", frag: "COMES NEXT", look: [3, -1],
+  plant: { name: "plant", frag: "COMES NEXT",
     clue: `A SPROUT IN A YOGHURT CUP. A TINY FLAG IN THE SOIL: “COMES NEXT”.`,
     hint: "THE ONLY OTHER LIVING THING IN THE ROOM." },
 };
@@ -27,9 +26,9 @@ const ORDER: Id[] = ["calendar", "mug", "floppy", "keyboard", "plant"];
 
 type Lang = "en" | "hi" | "hing";
 const T = {
-  en: { why: "This page does not exist on this site. The link may be mistyped, or the page was moved.", home: "Go to the home page", how: "Inspect the objects around the room to recover the 5 fragments.", hint: "Hint", reset: "Reset", back: "Back", bar: "Home", lost: "Where were you trying to go?", name: "English" },
-  hi: { why: "यह पेज इस साइट पर मौजूद नहीं है। हो सकता है लिंक में गलती हो, या पेज हटा दिया गया हो।", home: "होम पेज पर जाएँ", how: "कमरे की चीज़ों को जाँचकर 5 टुकड़े खोजिए।", hint: "संकेत", reset: "रीसेट", back: "पीछे", bar: "होम", lost: "आप कहाँ जाना चाहते थे?", name: "हिन्दी" },
-  hing: { why: "Yeh page is site par nahi hai. Ho sakta hai link mein galti ho, ya page hata diya gaya ho.", home: "Home page par jaaiye", how: "Kamre ki cheezein check karke 5 fragments dhoondhiye.", hint: "Hint", reset: "Reset", back: "Back", bar: "Home", lost: "Aap kahan jaana chahte the?", name: "Hinglish" },
+  en: { hint: "Hint", reset: "Reset", back: "Back", bar: "Home", name: "English" },
+  hi: { hint: "संकेत", reset: "रीसेट", back: "पीछे", bar: "होम", name: "हिन्दी" },
+  hing: { hint: "Hint", reset: "Reset", back: "Back", bar: "Home", name: "Hinglish" },
 };
 const px = { viewBox: "", "aria-hidden": true, shapeRendering: "crispEdges" } as const;
 
@@ -82,7 +81,6 @@ const Plant = ({ n }: { n: number }) => (
 );
 
 export default function Desk() {
-  const path = usePath();
   const [found, setFound] = useState<Partial<Record<Id, boolean>>>({});
   const [line, setLine] = useState("I THINK SOMEONE FORGOT TO TURN ME OFF.");
   const [fileOpened, setFileOpened] = useState(false);
@@ -98,8 +96,6 @@ export default function Desk() {
 
   const count = ORDER.filter((i) => found[i]).length;
   const done = count === 5;
-  const shown = ("C:" + path.replace(/\//g, "\\")).toUpperCase();
-  const short = shown.length > 44 ? shown.slice(0, 41) + "..." : shown;
 
   useEffect(() => {
     reduce.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -265,7 +261,7 @@ export default function Desk() {
         {obj("keyboard", "kbd", <Keyboard />)}
         <div className="tow">
           {obj("plant", "plant", <Plant n={plantStage} />)}
-          <Tower aria-hidden="true" />
+          <Tower />
           <button type="button" className="pwr" onClick={powerOff}>Turn off and go home</button>
         </div>
       </main>
