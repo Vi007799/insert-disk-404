@@ -103,6 +103,7 @@ export default function Desk() {
   const done = count === 5;
 
   useEffect(() => {
+    try { setGuestNotes(JSON.parse(localStorage.getItem("insert-disk-404-guestbook") || "[]")); } catch {}
     reduce.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let v = 1;
     try { v = Number(localStorage.getItem("d404v") || 0) + 1; localStorage.setItem("d404v", String(v)); } catch {}
@@ -162,7 +163,16 @@ export default function Desk() {
     if (!n) return setLine("NOTHING LEFT TO FIND. EXCEPT THE WAY HOME.");
     setLine(CLUES[n].hint); beep(300, 0.1);
   };
-  const reset = () => { setFound({}); setFileOpened(false); setLine("I THINK SOMEONE FORGOT TO TURN ME OFF."); };\n  const addGuestNote = (e: React.FormEvent<HTMLFormElement>) => {\n    e.preventDefault();\n    const message = guestMessage.trim();\n    if (!message) return;\n    const next = [{ name: guestName.trim() || "ANONYMOUS", message, createdAt: new Date().toLocaleString() }, ...guestNotes].slice(0, 50);\n    setGuestNotes(next);\n    try { localStorage.setItem("insert-disk-404-guestbook", JSON.stringify(next)); } catch {}\n    setGuestName(""); setGuestMessage(""); setLine("NOTE SAVED TO THE LOCAL GUESTBOOK.");\n  };
+  const reset = () => { setFound({}); setFileOpened(false); setLine("I THINK SOMEONE FORGOT TO TURN ME OFF."); };
+  const addGuestNote = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const message = guestMessage.trim();
+    if (!message) return;
+    const next = [{ name: guestName.trim() || "ANONYMOUS", message, createdAt: new Date().toLocaleString() }, ...guestNotes].slice(0, 50);
+    setGuestNotes(next);
+    try { localStorage.setItem("insert-disk-404-guestbook", JSON.stringify(next)); } catch {}
+    setGuestName(""); setGuestMessage(""); setLine("NOTE SAVED TO THE LOCAL GUESTBOOK.");
+  };
   const back = () => (window.history.length > 1 ? window.history.back() : window.location.assign("/"));
   const powerOff = () => { setOff(true); beep(400, 0.2); beep(200, 0.3, 0.2); beep(90, 0.5, 0.45, "sawtooth"); setTimeout(() => window.location.assign("/"), reduce.current ? 1200 : 2600); };
 
@@ -197,7 +207,8 @@ export default function Desk() {
         <div className="bar-left">
           <a href="/" lang={lc}>{L.bar}</a>
           <button type="button" onClick={back} lang={lc}>{L.back}</button>
-          <a href="/map" aria-label="Open site map">Map</a>\n          <button type="button" onClick={() => setGuestbookOpen((v) => !v)} aria-expanded={guestbookOpen} aria-controls="guestbook-panel">Guestbook</button>
+          <a href="/map" aria-label="Open site map">Map</a>
+          <button type="button" onClick={() => setGuestbookOpen((v) => !v)} aria-expanded={guestbookOpen} aria-controls="guestbook-panel">Guestbook</button>
         </div>
         <div className="bar-right">
           <button type="button" onClick={() => setLang((l) => (l === "en" ? "hi" : l === "hi" ? "hing" : "en"))} aria-label={`Language: ${L.name}. Activate to change.`}>{L.name}</button>
@@ -271,7 +282,32 @@ export default function Desk() {
           <button type="button" className="pwr" onClick={powerOff}>Turn off and go home</button>
         </div>
       </main>
-      {guestbookOpen && (\n        <section className="guestbook-panel" id="guestbook-panel" aria-labelledby="guestbook-title">\n          <div className="guestbook-heading">\n            <h2 id="guestbook-title">VISITOR GUESTBOOK</h2>\n            <button type="button" className="guestbook-close" onClick={() => setGuestbookOpen(false)} aria-label="Close guestbook">×</button>\n          </div>\n          <p className="guestbook-note">LEAVE A NOTE FOR THE NEXT PERSON WHO FINDS THIS MACHINE.</p>\n          <form className="guestbook-form" onSubmit={addGuestNote}>\n            <label htmlFor="guest-name">NAME (OPTIONAL)</label>\n            <input id="guest-name" value={guestName} onChange={(e) => setGuestName(e.target.value)} maxLength={40} placeholder="ANONYMOUS" />\n            <label htmlFor="guest-message">YOUR NOTE</label>\n            <textarea id="guest-message" value={guestMessage} onChange={(e) => setGuestMessage(e.target.value)} maxLength={500} required rows={3} placeholder="WRITE SOMETHING..." />\n            <button type="submit" disabled={!guestMessage.trim()}>SAVE NOTE</button>\n          </form>\n          <p className="guestbook-storage">NOTES ARE SAVED ON THIS DEVICE ONLY.</p>\n          <div className="guestbook-entries" aria-live="polite">\n            {guestNotes.length === 0 ? <p>NO NOTES YET. BE THE FIRST TO LEAVE ONE.</p> : guestNotes.map((note, i) => (\n              <article className="guestbook-entry" key={`${note.createdAt}-${i}`}>\n                <div><strong>{note.name}</strong><time>{note.createdAt}</time></div>\n                <p>{note.message}</p>\n              </article>\n            ))}\n          </div>\n        </section>\n      )}\n      {off && (
+      {guestbookOpen && (
+        <section className="guestbook-panel" id="guestbook-panel" aria-labelledby="guestbook-title">
+          <div className="guestbook-heading">
+            <h2 id="guestbook-title">VISITOR GUESTBOOK</h2>
+            <button type="button" className="guestbook-close" onClick={() => setGuestbookOpen(false)} aria-label="Close guestbook">×</button>
+          </div>
+          <p className="guestbook-note">LEAVE A NOTE FOR THE NEXT PERSON WHO FINDS THIS MACHINE.</p>
+          <form className="guestbook-form" onSubmit={addGuestNote}>
+            <label htmlFor="guest-name">NAME (OPTIONAL)</label>
+            <input id="guest-name" value={guestName} onChange={(e) => setGuestName(e.target.value)} maxLength={40} placeholder="ANONYMOUS" />
+            <label htmlFor="guest-message">YOUR NOTE</label>
+            <textarea id="guest-message" value={guestMessage} onChange={(e) => setGuestMessage(e.target.value)} maxLength={500} required rows={3} placeholder="WRITE SOMETHING..." />
+            <button type="submit" disabled={!guestMessage.trim()}>SAVE NOTE</button>
+          </form>
+          <p className="guestbook-storage">NOTES ARE SAVED ON THIS DEVICE ONLY.</p>
+          <div className="guestbook-entries" aria-live="polite">
+            {guestNotes.length === 0 ? <p>NO NOTES YET. BE THE FIRST TO LEAVE ONE.</p> : guestNotes.map((note, i) => (
+              <article className="guestbook-entry" key={`${note.createdAt}-${i}`}>
+                <div><strong>{note.name}</strong><time>{note.createdAt}</time></div>
+                <p>{note.message}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
+      {off && (
         <div className="off" role="alertdialog" aria-label="Shutting down">
           <div><div className="dotl" aria-hidden="true" /><p>It is now safe to turn off your computer.</p><a href="/">Go home</a></div>
         </div>
