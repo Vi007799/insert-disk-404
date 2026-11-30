@@ -192,6 +192,7 @@ export default function Desk() {
         <div className="bar-left">
           <a href="/" lang={lc}>{L.bar}</a>
           <button type="button" onClick={back} lang={lc}>{L.back}</button>
+          <a href="/map" aria-label="Open site map">Map</a>
         </div>
         <div className="bar-right">
           <button type="button" onClick={() => setLang((l) => (l === "en" ? "hi" : l === "hi" ? "hing" : "en"))} aria-label={`Language: ${L.name}. Activate to change.`}>{L.name}</button>
