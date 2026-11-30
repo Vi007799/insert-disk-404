@@ -42,14 +42,15 @@ npm start        # production build, needed to test offline mode
 ```
 
 ## Accessibility and performance
-Keyboard operable, visible focus, reduced-motion support, 360px layout, silent by default with a visible Sound toggle, static pages, no external requests, system fonts only.
+Keyboard operable, visible focus, reduced-motion support, 360px layout, silent by default with a visible Sound toggle, static pages, no external requests, system fonts only. The 404 explanation and recovery options are first in the main landmark and reading order; the interactive desk objects follow them. The visual desk layout is preserved with CSS Grid.
 
 ## Credits
 Built with Next.js and React. All art is original pixel art drawn in code. No third-party fonts, images or audio files. Sounds are generated in the browser. Guestbook notes are saved only on the visitor's own device.
 
 ## AI disclosure
-- Claude (Anthropic): idea development, code writing, modification, UI creation (using my idea) and setup guidance.
-- ChatGpt: For final modifications.
+- Claude: design, code, UI, and brainstorming.
+- ChatGPT: design brainstorming.
 
 ## Team
-FILL IN: Vivek Raj and Md. Arbaj
+**Team:** AlphaCode  
+**Members:** Vivek Raj and Md. Arbaj
