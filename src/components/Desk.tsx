@@ -88,8 +88,8 @@ const Calendar = () => (
       <rect key={`${r}${c}`} x={3 + c * 3} y={7 + r * 4} width="2" height="2" fill={r === 2 && c === 2 ? "#b3202a" : "#8a826c"} />)))}
   </svg>
 );
-const Tower = () => (
-  <svg {...px} viewBox="0 0 14 22">
+const Tower = ({ "aria-hidden": ariaHidden }: { "aria-hidden": true }) => (
+  <svg {...px} aria-hidden={ariaHidden} viewBox="0 0 14 22">
     <rect x="1" y="1" width="12" height="20" fill="#cfc6a8" /><rect x="1" y="19" width="12" height="2" fill="#a79e82" />
     <rect x="3" y="4" width="8" height="1" fill="#3a3a32" /><rect x="3" y="7" width="8" height="2" fill="#bdb494" />
     <rect className="led" x="10" y="12" width="2" height="1" fill="#9dff7a" />
@@ -239,8 +239,7 @@ export default function Desk() {
         <button type="button" onClick={() => setLang((l) => (l === "en" ? "hi" : l === "hi" ? "hing" : "en"))} aria-label={`Language: ${L.name}. Activate to change.`}>{L.name}</button>
         <button type="button" onClick={toggleSnd} aria-pressed={snd}>Sound: {snd ? "on" : "off"}</button>
       </header>
-      <div className="stage">
-        {obj("calendar", "cal", <Calendar />)}
+      <main className="stage">
         <section className="mon" aria-labelledby="h">
           <div className="screen">
             <div className="eyes" ref={eyes} aria-hidden="true"><i><b /></i><i><b /></i></div>
@@ -303,15 +302,17 @@ export default function Desk() {
             <p className="st">POWER: ONE WINDOW OF SUNLIGHT &nbsp; USERS ONLINE: 1 (YOU?)<br />UPTIME 10,957 DAYS {pad(Math.floor(t / 3600) % 24)}:{pad(Math.floor(t / 60) % 60)}:{pad(t % 60)}</p>
           </div>
         </section>
+        {obj("calendar", "cal", <Calendar />)}
+
         <div className="tow">
           {obj("plant", "plant", <Plant n={plantStage} />)}
-          <Tower />
+          <Tower aria-hidden="true" />
           <button type="button" className="pwr" onClick={powerOff}>Turn off and go home</button>
         </div>
         {obj("mug", "mug", <Mug />)}
         {obj("keyboard", "kbd", <Keyboard />)}
         {obj("floppy", "flop", <Floppy />)}
-      </div>
+      </main>
       {off && (
         <div className="off" role="alertdialog" aria-label="Shutting down">
           <div><div className="dotl" aria-hidden="true" /><p>It is now safe to turn off your computer.</p><a href="/">Go home</a></div>
