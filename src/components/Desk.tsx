@@ -123,7 +123,7 @@ export default function Desk() {
   const ac = useRef<AudioContext | null>(null);
   const L = T[lang];
   const lc = lang === "hi" ? "hi" : "en";
-  const eyes = useRef<HTMLDivElement>(null);
+  const eyes = useRef<HTMLButtonElement>(null);
   const reduce = useRef(false);
 
   const count = ORDER.filter((i) => found[i]).length;
@@ -233,6 +233,9 @@ export default function Desk() {
   return (
     <div className={`room${done ? " lit" : ""}`} onPointerMove={onMove}>
       <div className="beam" aria-hidden="true" />
+      <div className="crt" aria-hidden="true">
+        <b className="snow" /><b className="roll" /><b className="tear t1" /><b className="tear t2" />
+      </div>
       <header className="bar">
         <div className="bar-left">
           <a href="/" lang={lc}>{L.bar}</a>
@@ -246,7 +249,23 @@ export default function Desk() {
       <main className="stage">
         <section className="mon" aria-labelledby="h">
           <div className="screen">
-            <h1 id="h"><span className="n404">404</span><span className="sub">HUMANITY NOT FOUND<em className="cur" aria-hidden="true" /></span></h1>
+            <h1 id="h">
+              <span className="sr-only">404</span>
+              <span className="row404" aria-label="404">
+                <svg className="four" viewBox="0 0 6 9" aria-hidden="true"><path d="M0 0h2v3h2V0h2v9H4V5H0z" /></svg>
+                <button type="button" className="face" ref={eyes} aria-label="Poke the face" onClick={(e) => e.currentTarget.classList.toggle("poked")}>
+                  <span className="fly f1" aria-hidden="true"><i /></span>
+                  <span className="fly f2" aria-hidden="true"><i /></span>
+                  <svg viewBox="0 0 60 60" aria-hidden="true">
+                    <rect className="frame" x="2" y="2" width="56" height="56" />
+                    <path className="xeyes" d="M13 18l11 11M24 18L13 29M36 18l11 11M47 18L36 29" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="square" />
+                    <rect className="mouth" x="20" y="43" width="20" height="3" />
+                  </svg>
+                </button>
+                <svg className="four" viewBox="0 0 6 9" aria-hidden="true"><path d="M0 0h2v3h2V0h2v9H4V5H0z" /></svg>
+              </span>
+              <span className="sub">HUMANITY NOT FOUND<em className="cur" aria-hidden="true" /></span>
+            </h1>
             <p className="err">FILE NOT FOUND &nbsp;{short}</p>
             <p className="why" lang={lc}>{L.why}</p>
             <p className="why"><a href="/" lang={lc}>{L.home}</a></p>
