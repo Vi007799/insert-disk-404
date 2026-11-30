@@ -317,9 +317,16 @@ export default function Desk() {
               </div>
             ) : (
               <div className="acts">
-                <p className="how" lang={lc}>{L.how}</p>
-                <button type="button" onClick={giveHint} lang={lc}>{L.hint}</button>
-                <button type="button" onClick={reset} lang={lc}>{L.reset}</button>
+                <div className="hint-console">
+                  <span className="hint-signal" aria-hidden="true">!! INCOMING TRANSMISSION // HELP SIGNAL !!</span>
+                  <button type="button" className="hint-beacon" onClick={giveHint} lang={lc}>
+                    <span className="hint-mark" aria-hidden="true">☞</span>
+                    <span>{L.hint}</span>
+                    <span className="hint-mark" aria-hidden="true">◄</span>
+                  </button>
+                  <span className="hint-sub">PRESS TO LOCATE THE NEXT SURVIVING CLUE</span>
+                </div>
+                <button type="button" className="reset-control" onClick={reset} lang={lc}>{L.reset}</button>
               </div>
             )}
             <div className="tools"><button type="button" onClick={() => setGb((v) => !v)} aria-expanded={gb}>Guestbook</button></div>
