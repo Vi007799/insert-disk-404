@@ -475,3 +475,32 @@ h1{margin:0 0 3px;font-size:clamp(18px,3vw,24px);line-height:1.05}
   .err{font-size:10px}
   .recovery-instruction{font-size:10px}
 }
+
+
+/* The hint explains the next clue without flashing or outlining its object */
+.obj.hint{border-color:transparent!important;animation:none!important}
+
+/* Recovered file behaves like a clickable disk file; contents stay hidden until opened */
+.file-button{
+  display:flex;flex-direction:column;align-items:stretch;gap:8px;
+  width:100%;color:var(--amb);font:inherit;text-align:left;
+  cursor:pointer;appearance:none;
+  transition:background .15s ease,border-color .15s ease;
+}
+.file-button:hover,.file-button:focus-visible{
+  border-color:var(--amb);background:#ffcf7b12;outline:2px solid var(--amb);outline-offset:3px;
+}
+.file-button .recovered-file-head{font-weight:900}
+.file-open-prompt{
+  display:block;text-align:center;padding:8px 5px;
+  color:var(--scr);background:var(--grn);
+  font-size:11px;font-weight:900;letter-spacing:.1em;
+  animation:signal-blink 2.2s steps(2) infinite;
+}
+.recovered-message{
+  width:100%;box-sizing:border-box;margin:4px 0 7px;
+  border:1px solid var(--amb);padding:8px;
+  background:#ffcf7b0b;
+}
+.recovered-message .final-message{margin:4px 0}
+@media(prefers-reduced-motion:reduce){.file-open-prompt{animation:none}}
