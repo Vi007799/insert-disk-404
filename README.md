@@ -7,18 +7,24 @@
 - **Source:** https://github.com/Vi007799/insert-disk-404
 
 ## The idea
+
 Humanity is gone. This is the last desktop computer in the world still running: a 1997 family PC on one window of sunlight. A missing page lands in its room. The machine thinks you might be the last human, and it needs your help to recover its last message.
 
 ## How to play
-- Inspect the five objects in the hinted order — calendar, mug, floppy disk, keyboard, then plant — to recover the fragments of HUMANITY.DAT. Clicking an object out of order does not reveal its clue or fragment; it points you to the next required object.
-- The Hint button identifies the next object in sequence. Reset starts the recovery sequence over. Finishing lights the room and restores the way back.
-- Keys: Tab and Enter, arrow keys to move between objects, 1 2 3 to jump to a suggested page, H for home, B for back.
+
+- Inspect the five objects in order: calendar, mug, floppy disk, keyboard, then plant.
+- Each correct object reveals a fragment of `LAST_MESSAGE.DAT`. Selecting an object out of order displays a wrong-clue message without revealing its fragment.
+- Use **Hint** to read a clue for the next object. **Reset** restarts the recovery sequence.
+- After all five fragments are recovered, open `LAST_MESSAGE.DAT` to read the message, then return to the root directory.
+- Use Tab and Enter to operate controls, and the arrow keys to move between the five objects. **H** goes home and **B** goes back.
 
 ## Helping a lost visitor
-The page always shows what went wrong in plain words, a Home link, a Back button, the nearest real pages ranked from the broken URL, and a search box. Languages: English, Hindi and Hinglish.
+
+The recovery screen explains the missing file, offers a way to inspect the surviving objects, and provides Home and Back navigation. The site also includes an About page and a site map. The interface supports English, Hindi and Hinglish.
 
 ## Real HTTP 404
-`src/app/not-found.tsx` is the built-in Next.js not-found page, so every unknown URL returns HTTP 404. There are no catch-all routes and no redirects. The real pages are `/`, `/about` and `/map`.
+
+`src/app/not-found.tsx` renders the recovery screen through Next.js's not-found page. Unknown URLs return HTTP 404. There are no catch-all routes or redirects. The real pages are `/`, `/about` and `/map`.
 
 Check it:
 
@@ -27,10 +33,9 @@ curl.exe -I https://insert-disk-404-chi.vercel.app/ghost
 curl.exe -I https://insert-disk-404-chi.vercel.app/a/b/c
 ```
 
-The single red line in the browser console is Chrome reporting the 404 status itself.
-
 ## Works offline
-`public/sw.js` is a service worker. After one online visit, the 404 page and the real pages load without a network. Online requests always go to the network, so a missing page stays a real 404.
+
+`public/sw.js` provides offline support. After an online visit, the recovery page and real pages can load without a network. Online navigation always goes to the network, so a missing page remains a real HTTP 404.
 
 ## Run locally
 
@@ -42,15 +47,19 @@ npm start        # production build, needed to test offline mode
 ```
 
 ## Accessibility and performance
-Keyboard operable, visible focus, reduced-motion support, 360px layout, silent by default with a visible Sound toggle, static pages, no external requests, system fonts only. The 404 explanation and recovery options are first in the main landmark and reading order; the interactive desk objects follow them. The visual desk layout is preserved with CSS Grid.
+
+The interface supports keyboard operation, visible focus, reduced motion, and narrow screens. Sound is off by default and has a visible toggle. The recovery instructions and status are presented before the interactive desk objects in the reading order. The visual desk layout uses CSS Grid.
 
 ## Credits
-Built with Next.js and React. All art is original pixel art drawn in code. No third-party fonts, images or audio files. Sounds are generated in the browser. Guestbook notes are saved only on the visitor's own device.
+
+Built with Next.js and React. All artwork is original pixel art drawn in code. Sounds are generated in the browser. The interface uses system monospace fonts.
 
 ## AI disclosure
+
 - Claude: design, code, UI, and brainstorming.
 - ChatGPT: design brainstorming.
 
 ## Team
+
 **Team:** AlphaCode  
 **Members:** Vivek Raj and Md. Arbaj
