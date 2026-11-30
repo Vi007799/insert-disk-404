@@ -88,8 +88,8 @@ const Calendar = () => (
       <rect key={`${r}${c}`} x={3 + c * 3} y={7 + r * 4} width="2" height="2" fill={r === 2 && c === 2 ? "#b3202a" : "#8a826c"} />)))}
   </svg>
 );
-const Tower = ({ "aria-hidden": ariaHidden }: { "aria-hidden": true }) => (
-  <svg {...px} aria-hidden={ariaHidden} viewBox="0 0 14 22">
+const Tower = () => (
+  <svg {...px} aria-hidden="true" viewBox="0 0 14 22">
     <rect x="1" y="1" width="12" height="20" fill="#cfc6a8" /><rect x="1" y="19" width="12" height="2" fill="#a79e82" />
     <rect x="3" y="4" width="8" height="1" fill="#3a3a32" /><rect x="3" y="7" width="8" height="2" fill="#bdb494" />
     <rect className="led" x="10" y="12" width="2" height="1" fill="#9dff7a" />
