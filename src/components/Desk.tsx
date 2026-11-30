@@ -237,7 +237,7 @@ export default function Desk() {
               <div className="fin">
                 <p className="recovered-label">FILE RECOVERY COMPLETE // 100%</p>
                 <section className="recovered-file" aria-label="Recovered file LAST_MESSAGE.DAT">
-                  <div className="recovered-file-head">C:\\RECOVERED\\LAST_MESSAGE.DAT</div>
+                  <div className="recovered-file-head">C:\RECOVERED\LAST_MESSAGE.DAT</div>
                   <p className="final-message">WE LEFT THE LIGHT ON FOR WHOEVER COMES NEXT.</p>
                   <span className="file-stamp">STATUS: RESTORED &nbsp; // &nbsp; 5/5 FRAGMENTS VERIFIED</span>
                 </section>
