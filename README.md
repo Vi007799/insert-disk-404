@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Humanity Not Found
 
-## Getting Started
+404 Hackathon (haX.baby), world: Old Computer / Insert Disk 404.
 
-First, run the development server:
+- **Live site:** https://insert-disk-404-chi.vercel.app
+- **Try a broken URL:** https://insert-disk-404-chi.vercel.app/deep/lost/page
+- **Source:** https://github.com/Vi007799/insert-disk-404
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## The idea
+Humanity is gone. This is the last desktop computer in the world still running: a 1997 family PC on one window of sunlight. A missing page lands in its room. The machine thinks you might be the last human, and it needs your help to recover its last message.
+
+## How to play
+- Inspect the five objects (calendar, mug, floppy disk, keyboard, plant) to recover the fragments of HUMANITY.DAT.
+- The Hint and Reset buttons help you. Finishing lights the room and restores the way back.
+- Keys: Tab and Enter, arrow keys to move between objects, 1 2 3 to jump to a suggested page, H for home, B for back.
+
+## Helping a lost visitor
+The page always shows what went wrong in plain words, a Home link, a Back button, the nearest real pages ranked from the broken URL, and a search box. Languages: English, Hindi and Hinglish.
+
+## Real HTTP 404
+`src/app/not-found.tsx` is the built-in Next.js not-found page, so every unknown URL returns HTTP 404. There are no catch-all routes and no redirects. The real pages are `/`, `/about` and `/map`.
+
+Check it:
+
+```
+curl.exe -I https://insert-disk-404-chi.vercel.app/ghost
+curl.exe -I https://insert-disk-404-chi.vercel.app/a/b/c
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The single red line in the browser console is Chrome reporting the 404 status itself.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Works offline
+`public/sw.js` is a service worker. After one online visit, the 404 page and the real pages load without a network. Online requests always go to the network, so a missing page stays a real 404.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Run locally
 
-## Learn More
+```
+npm install
+npm run dev      # development
+npm run build
+npm start        # production build, needed to test offline mode
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Accessibility and performance
+Keyboard operable, visible focus, reduced-motion support, 360px layout, silent by default with a visible Sound toggle, static pages, no external requests, system fonts only.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Credits
+Built with Next.js and React. All art is original pixel art drawn in code. No third-party fonts, images or audio files. Sounds are generated in the browser. Guestbook notes are saved only on the visitor's own device.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## AI disclosure
+- Claude (Anthropic): idea development, code writing, modification, UI creation (using my idea) and setup guidance.
+- ChatGpt: For final modifications.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Team
+FILL IN: Vivek Raj and Md. Arbaj
