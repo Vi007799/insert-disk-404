@@ -273,3 +273,14 @@ h1{margin:0 0 3px;font-size:clamp(18px,3vw,24px);line-height:1.05}
  .crt .snow,.crt .roll,.crt .tear,.mon .screen,.face .xeyes,.face .mouth,.fly,.fly i,.fly i::before,.fly i::after{animation:none!important}
  .crt .tear{display:none}
 }
+
+/* Clean, borderless content surfaces: keep controls visibly interactive */
+.mon,.screen,.lf,.say,.dat,.cert,.gb{
+  border:0!important;
+  outline:0;
+  box-shadow:none!important;
+}
+.mon,.screen,.lf,.dat,.gb{background:transparent!important}
+.say{border-block:0!important}
+.lf{padding-left:0;padding-right:0}
+.cert{background:transparent!important}
