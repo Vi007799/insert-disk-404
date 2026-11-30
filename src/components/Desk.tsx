@@ -234,15 +234,18 @@ export default function Desk() {
     <div className={`room${done ? " lit" : ""}`} onPointerMove={onMove}>
       <div className="beam" aria-hidden="true" />
       <header className="bar">
-        <a href="/" lang={lc}>{L.bar}</a>
-        <button type="button" onClick={back} lang={lc}>{L.back}</button>
-        <button type="button" onClick={() => setLang((l) => (l === "en" ? "hi" : l === "hi" ? "hing" : "en"))} aria-label={`Language: ${L.name}. Activate to change.`}>{L.name}</button>
-        <button type="button" onClick={toggleSnd} aria-pressed={snd}>Sound: {snd ? "on" : "off"}</button>
+        <div className="bar-left">
+          <a href="/" lang={lc}>{L.bar}</a>
+          <button type="button" onClick={back} lang={lc}>{L.back}</button>
+        </div>
+        <div className="bar-right">
+          <button type="button" onClick={() => setLang((l) => (l === "en" ? "hi" : l === "hi" ? "hing" : "en"))} aria-label={`Language: ${L.name}. Activate to change.`}>{L.name}</button>
+          <button type="button" onClick={toggleSnd} aria-pressed={snd}>Sound: {snd ? "on" : "off"}</button>
+        </div>
       </header>
       <main className="stage">
         <section className="mon" aria-labelledby="h">
           <div className="screen">
-            <div className="eyes" ref={eyes} aria-hidden="true"><i><b /></i><i><b /></i></div>
             <h1 id="h"><span className="n404">404</span><span className="sub">HUMANITY NOT FOUND<em className="cur" aria-hidden="true" /></span></h1>
             <p className="err">FILE NOT FOUND &nbsp;{short}</p>
             <p className="why" lang={lc}>{L.why}</p>
