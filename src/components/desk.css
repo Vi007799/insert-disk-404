@@ -224,3 +224,35 @@ grid-template-columns:1fr 1fr;grid-template-areas:"mon mon" "cal tow" "mug flop"
   font:inherit;font-size:11px;text-decoration:none;
 }
 .map-links a:hover,.map-links a:focus-visible{background:var(--amb);color:var(--scr)}
+
+
+/* Visitor guestbook overlay */
+.guestbook-panel{
+  position:fixed;z-index:60;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:min(560px,calc(100vw - 28px));max-height:min(78vh,720px);overflow:auto;
+  padding:16px;background:#12120e;color:var(--amb);
+  border:2px solid var(--amb);box-shadow:0 0 0 9999px #000b,0 0 28px #ffcf7b55;
+  font:12px/1.5 ui-monospace,"Cascadia Mono",Consolas,"Courier New",monospace;
+}
+.guestbook-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.guestbook-heading h2{margin:0;font-size:16px;letter-spacing:.08em}
+.guestbook-panel button,.guestbook-panel input,.guestbook-panel textarea{
+  font:inherit;border:1px solid var(--amb);border-radius:0;
+}
+.guestbook-panel button{padding:7px 11px;background:var(--amb);color:#12120e;font-weight:900;cursor:pointer}
+.guestbook-panel button:disabled{opacity:.45;cursor:not-allowed}
+.guestbook-panel .guestbook-close{min-width:34px;min-height:34px;padding:2px;font-size:20px}
+.guestbook-note{color:var(--grn);margin:8px 0}
+.guestbook-form{display:grid;gap:6px}
+.guestbook-form label{margin-top:4px;color:var(--grn);font-size:10px;letter-spacing:.08em}
+.guestbook-panel input,.guestbook-panel textarea{
+  width:100%;box-sizing:border-box;padding:9px;background:#080907;color:var(--amb);resize:vertical;
+}
+.guestbook-panel input:focus-visible,.guestbook-panel textarea:focus-visible{outline:2px solid var(--grn);outline-offset:2px}
+.guestbook-storage{font-size:9px;color:#c8b994;margin:9px 0}
+.guestbook-entries{display:grid;gap:8px;margin-top:10px}
+.guestbook-entry{padding:9px;border:1px dashed #625b4d;background:#ffffff08;overflow-wrap:anywhere}
+.guestbook-entry>div{display:flex;justify-content:space-between;gap:8px;color:var(--grn);font-size:10px}
+.guestbook-entry time{color:#c8b994;text-align:right}
+.guestbook-entry p{margin:6px 0 0;white-space:pre-wrap}
+@media(max-width:520px){.guestbook-panel{padding:12px}.guestbook-heading h2{font-size:13px}}
