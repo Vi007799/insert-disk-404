@@ -213,3 +213,14 @@ grid-template-columns:1fr 1fr;grid-template-areas:"mon mon" "cal tow" "mug flop"
   background:#ffcf7b0b;
 }.recovered-message .final-message{margin:4px 0}
 @media(prefers-reduced-motion:reduce){.file-open-prompt{animation:none}}
+
+/* Compact site map navigation */
+.map-panel{margin:48px auto}
+.map-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.map-links a{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:36px;padding:6px 10px;
+  border:2px solid var(--amb);background:var(--scr);color:var(--amb);
+  font:inherit;font-size:11px;text-decoration:none;
+}
+.map-links a:hover,.map-links a:focus-visible{background:var(--amb);color:var(--scr)}
