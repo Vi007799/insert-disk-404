@@ -338,15 +338,14 @@ export default function Desk() {
           </div>
         </section>
         {obj("calendar", "cal", <Calendar />)}
-
+        {obj("mug", "mug", <Mug />)}
+        {obj("floppy", "flop", <Floppy />)}
+        {obj("keyboard", "kbd", <Keyboard />)}
         <div className="tow">
           {obj("plant", "plant", <Plant n={plantStage} />)}
           <Tower aria-hidden="true" />
           <button type="button" className="pwr" onClick={powerOff}>Turn off and go home</button>
         </div>
-        {obj("mug", "mug", <Mug />)}
-        {obj("keyboard", "kbd", <Keyboard />)}
-        {obj("floppy", "flop", <Floppy />)}
       </main>
       {off && (
         <div className="off" role="alertdialog" aria-label="Shutting down">
