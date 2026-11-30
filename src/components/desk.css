@@ -213,3 +213,63 @@ h1{margin:0 0 3px;font-size:clamp(18px,3vw,24px);line-height:1.05}
 @media(prefers-reduced-motion:reduce){
  .room .glitch-tear{display:none!important}
 }
+
+/* Reference-matched 404 face, pixel typography and CRT interference */
+.room{
+  font-family:"Space Mono","JetBrains Mono",ui-monospace,"Courier New",monospace;
+  font-weight:700;
+  background-image:linear-gradient(#ffffff06 1px,transparent 1px),linear-gradient(90deg,#ffffff06 1px,transparent 1px),radial-gradient(ellipse at center,#1a1a16 0,var(--scr) 85%);
+  background-size:4px 4px,4px 4px,100% 100%;
+}
+.mon .screen{ text-align:center; }
+.mon h1{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;margin:0 0 8px;color:var(--hi)}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.row404{--u:clamp(9px,3.2vw,24px);display:flex;align-items:flex-end;justify-content:center;gap:calc(var(--u)*1.2);margin:.25rem auto .45rem;width:100%}
+.four{width:calc(var(--u)*6);height:calc(var(--u)*9);fill:var(--hi);shape-rendering:crispEdges;filter:drop-shadow(0 0 5px color-mix(in srgb,var(--amb) 45%,transparent));flex:none}
+.face{all:unset;cursor:pointer;position:relative;width:calc(var(--u)*5.8);height:calc(var(--u)*5.8);margin-bottom:calc(var(--u)*1.6);display:block;flex:none}
+.face svg{width:100%;height:100%;fill:var(--hi);color:var(--hi);filter:drop-shadow(0 0 5px color-mix(in srgb,var(--amb) 45%,transparent))}
+.face .frame{fill:none;stroke:var(--amb);stroke-width:3}
+.face .xeyes{animation:face-flick 3.2s steps(1) infinite;transform-box:fill-box;transform-origin:center}
+.face .mouth{fill:var(--hi);transform-box:fill-box;transform-origin:center;animation:mouth-flick 3.2s steps(1) infinite;transition:transform .15s}
+.face.poked .mouth{transform:scale(1.5)}
+.face:focus-visible{outline:3px solid var(--hi);outline-offset:4px}
+.fly{--fs:calc(var(--u)*.42);position:absolute;width:var(--fs);height:var(--fs);pointer-events:none;left:-14%;top:-10%;animation:orbit1 9s linear infinite}
+.fly.f2{--fs:calc(var(--u)*.34);left:100%;top:-18%;animation:orbit2 7s linear infinite}
+.fly i{position:absolute;inset:0;background:var(--hi);animation:buzz .16s steps(2) infinite}
+.fly i::before,.fly i::after{content:"";position:absolute;top:-70%;width:80%;height:80%;background:var(--hi);opacity:.55;animation:wing .08s steps(2) infinite}
+.fly i::before{left:-60%}.fly i::after{right:-60%}
+@keyframes buzz{50%{transform:translate(1.5px,-1.5px)}}
+@keyframes wing{50%{opacity:.1;transform:translateY(2px)}}
+@keyframes orbit1{0%,100%{left:-14%;top:-10%}15%{left:35%;top:-22%}30%{left:105%;top:-8%}45%{left:118%;top:45%}60%{left:100%;top:110%}75%{left:40%;top:118%}90%{left:-18%;top:70%}}
+@keyframes orbit2{0%,100%{left:100%;top:-18%}25%{left:60%;top:-12%}50%{left:-16%;top:30%}75%{left:50%;top:112%}}
+@keyframes face-flick{0%,86%{opacity:1;transform:none}88%{opacity:.1}90%{opacity:1;transform:translateX(-2px)}92%{opacity:.25;transform:translateX(2px)}94%,100%{opacity:1}}
+@keyframes mouth-flick{0%,89%{opacity:1}90%,93%{opacity:.2}94%,100%{opacity:1}}
+.face.move .xeyes{animation:face-jit .1s steps(2) infinite}
+@keyframes face-jit{0%{opacity:1;transform:translate(calc(var(--ex,0px) - 1.5px),var(--ey,0px))}50%{opacity:.35;transform:translate(calc(var(--ex,0px) + 1.5px),calc(var(--ey,0px) + 1px))}}
+.face .xeyes{transform:translate(var(--ex,0px),var(--ey,0px))}
+.sub{font-size:clamp(14px,2.2vw,20px);line-height:1.25;letter-spacing:.04em;margin:0}
+.mon .err,.mon .why,.mon .lf,.mon .say,.mon .dat,.mon .acts,.mon .fin,.mon .tools,.mon .gb,.mon .st{ text-align:left }
+.tow{gap:20px}
+.tow .plant{margin-bottom:10px}
+.crt{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden;border:8px solid #666258;border-radius:16px;box-shadow:inset 0 0 90px rgba(0,0,0,.75);background:repeating-linear-gradient(0deg,rgba(0,0,0,.2) 0 1px,transparent 1px 3px)}
+.crt b{position:absolute;left:0;right:0;display:block}
+.crt .roll{height:24vh;top:-26vh;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--amb) 9%,transparent) 55%,color-mix(in srgb,var(--hi) 30%,transparent) 56%,transparent 60%);animation:roll 7s linear infinite}
+.crt .tear{height:3px;background:color-mix(in srgb,var(--hi) 60%,transparent);opacity:0}
+.crt .t1{top:30%;animation:tear1 5s steps(1) infinite}
+.crt .t2{top:62%;height:6px;animation:tear2 5s steps(1) infinite}
+.crt .snow{top:-80px;bottom:-80px;left:-80px;right:-80px;background:var(--amb);opacity:.2;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.6 0 0 0 -.4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.6 0 0 0 -.4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  -webkit-mask-size:220px 220px;mask-size:220px 220px;animation:snowmove .32s steps(1) infinite,snowup 5s steps(1) infinite}
+@keyframes roll{to{transform:translateY(155vh)}}
+@keyframes tear1{0%,88%{opacity:0}89%{opacity:1;top:31%}91%{opacity:1;top:58%;transform:translateX(40px)}93%{opacity:.6;top:22%;transform:translateX(-30px)}95%,100%{opacity:0}}
+@keyframes tear2{0%,89%{opacity:0}90%{opacity:.8;top:64%;transform:translateX(-24px)}92%{opacity:.4;top:40%}94%,100%{opacity:0}}
+@keyframes snowmove{0%{transform:translate(0,0)}25%{transform:translate(-37px,21px)}50%{transform:translate(53px,-45px)}75%{transform:translate(-12px,60px)}}
+@keyframes snowup{0%,88%{opacity:.2}89%,93%{opacity:.5}94%,100%{opacity:.2}}
+.mon .screen{animation:screen-shift 5s steps(1) infinite}
+@keyframes screen-shift{0%,88%{transform:none}89%{transform:translateX(-5px) skewX(-2deg)}91%{transform:translateX(6px)}93%,100%{transform:none}}
+@media(max-width:520px){.crt{border-width:5px;border-radius:10px}.row404{--u:clamp(8px,3.2vw,18px)}}
+@media(prefers-reduced-motion:reduce){
+ .crt .snow,.crt .roll,.crt .tear,.mon .screen,.face .xeyes,.face .mouth,.fly,.fly i,.fly i::before,.fly i::after{animation:none!important}
+ .crt .tear{display:none}
+}
