@@ -387,3 +387,33 @@ h1{margin:0 0 3px;font-size:clamp(18px,3vw,24px);line-height:1.05}
   .say{font-size:13px;padding:9px 10px;margin:7px 0}
 }
 @media(prefers-reduced-motion:reduce){.say{animation:none}}
+
+
+/* Final recovered message: make the story's emotional payoff unmistakable */
+.fin .final-message{
+  display:block;
+  flex-basis:100%;
+  width:100%;
+  box-sizing:border-box;
+  margin:12px 0;
+  padding:clamp(16px,3vw,26px) clamp(12px,2.5vw,22px);
+  color:#fff3c4;
+  background:linear-gradient(90deg,#9dff7a20 0%,#ffcf7b18 50%,#9dff7a20 100%);
+  border:2px solid #ffcf7b;
+  text-align:center!important;
+  font-size:clamp(17px,2.8vw,26px);
+  font-weight:900;
+  line-height:1.5;
+  letter-spacing:.075em;
+  text-shadow:0 0 7px #ffcf7b,0 0 18px #ffcf7b88,2px 2px 0 #9dff7a55;
+  box-shadow:0 0 18px #ffcf7b33,inset 0 0 18px #ffcf7a12;
+  animation:final-message-glow 2.8s ease-in-out infinite;
+}
+@keyframes final-message-glow{
+  0%,100%{filter:brightness(1);box-shadow:0 0 14px #ffcf7b22,inset 0 0 14px #ffcf7a10}
+  50%{filter:brightness(1.2);box-shadow:0 0 25px #ffcf7b55,inset 0 0 22px #ffcf7a20}
+}
+@media(max-width:520px){
+  .fin .final-message{font-size:clamp(15px,4.4vw,20px);padding:14px 9px;letter-spacing:.035em}
+}
+@media(prefers-reduced-motion:reduce){.fin .final-message{animation:none}}
