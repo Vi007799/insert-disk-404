@@ -182,8 +182,8 @@ export default function Desk() {
     }
     const expected = ORDER[count];
     if (id !== expected) {
-      setHint(expected);
-      setLine(`SEQUENCE LOCKED. ${CLUES[expected].hint}`);
+      setHint(null);
+      setLine("WRONG CLUE! TRY ANOTHER OBJECT.");
       beep(180, 0.16, 0, "sawtooth");
       return;
     }
