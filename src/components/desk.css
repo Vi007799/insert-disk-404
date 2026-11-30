@@ -57,3 +57,4 @@ h1 span{display:block}
 .fin .go{background:var(--amb);color:var(--scr);font-weight:700}
 .lit{background:#1f1b12}.lit .beam{opacity:.24}
 .jump a{box-sizing:border-box}.lf input{width:100%;box-sizing:border-box}
+.why a,.hits a{text-decoration:underline;text-underline-offset:3px}
