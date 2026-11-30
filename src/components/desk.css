@@ -335,3 +335,55 @@ h1{margin:0 0 3px;font-size:clamp(18px,3vw,24px);line-height:1.05}
 @media(prefers-reduced-motion:reduce){
  .hint-console,.hint-signal,.hint-beacon,.hint-mark,.hint-console::before,.hint-console::after{animation:none!important}
 }
+
+/* Smaller hint control; make the live clue/status line easy to spot */
+.hint-console{
+  min-width:0;
+  width:max-content;
+  max-width:min(100%,230px);
+  padding:5px 9px 4px;
+  gap:3px;
+}
+.hint-signal{font-size:7px;letter-spacing:.09em}
+.hint-beacon{
+  min-width:154px;
+  min-height:38px;
+  padding:6px 11px;
+  gap:8px;
+  font-size:11px!important;
+  letter-spacing:.09em;
+  box-shadow:3px 3px 0 var(--grn),0 0 12px #ffcf7b55!important;
+}
+.hint-mark{font-size:16px}
+.hint-sub{font-size:7px;letter-spacing:.07em}
+.say{
+  display:block;
+  width:100%;
+  box-sizing:border-box;
+  margin:9px 0 7px;
+  padding:10px 13px;
+  min-height:42px;
+  color:var(--hi)!important;
+  background:linear-gradient(90deg,#9dff7a1c,#ffcf7b0c 72%,transparent);
+  font-size:clamp(13px,1.7vw,16px);
+  font-weight:900;
+  line-height:1.45;
+  letter-spacing:.045em;
+  text-shadow:0 0 7px #ffcf7b88,0 0 15px #9dff7a33;
+  text-align:left!important;
+  overflow-wrap:anywhere;
+  animation:clue-arrive .28s steps(3);
+}
+.say::first-letter{color:var(--grn)}
+@keyframes clue-arrive{
+  0%{opacity:.35;transform:translateX(-4px)}
+  45%{opacity:1;transform:translateX(2px)}
+  70%{opacity:.75}
+  100%{opacity:1;transform:none}
+}
+@media(max-width:520px){
+  .hint-console{max-width:190px;padding:4px 7px}
+  .hint-beacon{min-width:136px;min-height:36px;font-size:10px!important}
+  .say{font-size:13px;padding:9px 10px;margin:7px 0}
+}
+@media(prefers-reduced-motion:reduce){.say{animation:none}}
