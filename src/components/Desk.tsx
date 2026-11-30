@@ -2,7 +2,6 @@
 import { useEffect, useRef, useState } from "react";
 import { usePath } from "../lib/usePath";
 import "./desk.css";
-import { ROUTES } from "../lib/routes";
 
 type Id = "calendar" | "mug" | "floppy" | "keyboard" | "plant";
 type Clue = { name: string; frag: string; clue: string; hint: string; look: [number, number] };
@@ -32,30 +31,6 @@ const T = {
   hi: { why: "यह पेज इस साइट पर मौजूद नहीं है। हो सकता है लिंक में गलती हो, या पेज हटा दिया गया हो।", home: "होम पेज पर जाएँ", how: "कमरे की चीज़ों को जाँचकर 5 टुकड़े खोजिए।", hint: "संकेत", reset: "रीसेट", back: "पीछे", bar: "होम", lost: "आप कहाँ जाना चाहते थे?", name: "हिन्दी" },
   hing: { why: "Yeh page is site par nahi hai. Ho sakta hai link mein galti ho, ya page hata diya gaya ho.", home: "Home page par jaaiye", how: "Kamre ki cheezein check karke 5 fragments dhoondhiye.", hint: "Hint", reset: "Reset", back: "Back", bar: "Home", lost: "Aap kahan jaana chahte the?", name: "Hinglish" },
 };
-const SEEDS = ["The last family: please water the plant.", "Dev: if you read this, the radio works on channel 4.", "Someone small: I drew a dog on the floppy. Sorry."];
-
-const lev = (a: string, b: string) => {
-  const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
-  for (let j = 1; j <= b.length; j++) d[0][j] = j;
-  for (let i = 1; i <= a.length; i++)
-    for (let j = 1; j <= b.length; j++)
-      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
-  return d[a.length][b.length];
-};
-const rank = (path: string) => {
-  const toks = path.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
-  const score = (r: (typeof ROUTES)[number]) => {
-    const slug = r.p.replace(/\W/g, "") || "home";
-    let best = 9;
-    for (const t of toks.length ? toks : [""]) {
-      best = Math.min(best, lev(t, slug));
-      if (t.length > 2 && r.k.split(" ").some((w) => w.length > 2 && (w.startsWith(t.slice(0, 3)) || t.startsWith(w.slice(0, 3))))) best = Math.min(best, 1);
-    }
-    return best;
-  };
-  return [...ROUTES].sort((a, b) => score(a) - score(b));
-};
-const pad = (n: number) => String(n).padStart(2, "0");
 const px = { viewBox: "", "aria-hidden": true, shapeRendering: "crispEdges" } as const;
 
 const Mug = () => (
@@ -112,13 +87,8 @@ export default function Desk() {
   const [line, setLine] = useState("I THINK SOMEONE FORGOT TO TURN ME OFF.");
   const [hint, setHint] = useState<Id | null>(null);
   const [off, setOff] = useState(false);
-  const [secs, setSecs] = useState(0);
   const [lang, setLang] = useState<Lang>("en");
   const [snd, setSnd] = useState(false);
-  const [gb, setGb] = useState(false);
-  const [notes, setNotes] = useState<string[]>([]);
-  const [draft, setDraft] = useState("");
-  const [q, setQ] = useState("");
   const sndOn = useRef(false);
   const ac = useRef<AudioContext | null>(null);
   const L = T[lang];
@@ -130,8 +100,6 @@ export default function Desk() {
   const done = count === 5;
   const shown = ("C:" + path.replace(/\//g, "\\")).toUpperCase();
   const short = shown.length > 44 ? shown.slice(0, 41) + "..." : shown;
-  const ranked = rank(path);
-  const t = 15420 + secs;
 
   useEffect(() => {
     reduce.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -139,9 +107,6 @@ export default function Desk() {
     try { v = Number(localStorage.getItem("d404v") || 0) + 1; localStorage.setItem("d404v", String(v)); } catch {}
     if (v === 2) setLine("YOU CAME BACK. I KEPT YOUR PLACE.");
     else if (v > 2) setLine("HELLO AGAIN. THE PLANT MISSED YOU.");
-    try { setNotes(JSON.parse(localStorage.getItem("d404n") || "[]")); } catch {}
-    const id = setInterval(() => setSecs((s) => s + 1), 1000);
-    return () => clearInterval(id);
   }, []);
 
   useEffect(() => {
@@ -150,9 +115,8 @@ export default function Desk() {
   useEffect(() => {
     const h = (e: KeyboardEvent) => {
       if (/INPUT|TEXTAREA/.test((e.target as HTMLElement).tagName) || e.ctrlKey || e.metaKey || e.altKey) return;
-      const k = e.key.toLowerCase(), i = Number(k);
-      if (i >= 1 && i <= ROUTES.length) window.location.assign(rank(path)[i - 1].p);
-      else if (k.startsWith("arrow")) {
+      const k = e.key.toLowerCase();
+      if (k.startsWith("arrow")) {
         const els = Array.from(document.querySelectorAll<HTMLElement>(".obj"));
         const at = els.indexOf(document.activeElement as HTMLElement);
         if (at < 0) return;
@@ -163,7 +127,7 @@ export default function Desk() {
     };
     window.addEventListener("keydown", h);
     return () => window.removeEventListener("keydown", h);
-  }, [path]);
+  }, []);
 
   const look = (x: number, y: number) => {
     eyes.current?.style.setProperty("--ex", x + "px");
@@ -217,23 +181,6 @@ export default function Desk() {
     sndOn.current = !sndOn.current; setSnd(sndOn.current);
     if (sndOn.current) { ac.current = ac.current || new AudioContext(); ac.current.resume(); beep(220, 0.15); beep(440, 0.15, 0.13); }
   };
-  const saveNote = () => {
-    const n = draft.trim().slice(0, 80);
-    if (!n) return;
-    const next = [n, ...notes].slice(0, 20);
-    setNotes(next); setDraft(""); beep(500, 0.05);
-    try { localStorage.setItem("d404n", JSON.stringify(next)); } catch {}
-  };
-
-  const copyCert = async () => {
-    try {
-      await navigator.clipboard.writeText(`HUMAN #1: I found the last desktop on Earth. Lost at ${shown}. ${window.location.origin}`);
-      setLine("CERTIFICATE COPIED. SHOW SOMEONE.");
-    } catch { setLine("COULD NOT COPY. SCREENSHOT IT INSTEAD."); }
-  };
-  const t0 = q.trim().toLowerCase();
-  const hits = t0 ? ROUTES.filter((r) => `${r.n} ${r.k} ${r.d}`.toLowerCase().includes(t0) || t0.split(/\s+/).some((w) => w.length > 2 && r.k.includes(w))) : [];
-
   const obj = (id: Id, cls: string, art: React.ReactNode) => (
     <button type="button" className={`obj ${cls}${found[id] ? " got" : ""}${hint === id ? " hint" : ""}`} onClick={() => open(id)}
       aria-label={`Inspect the ${CLUES[id].name}${found[id] ? " (fragment recovered)" : ""}`}>
@@ -279,41 +226,23 @@ export default function Desk() {
               </span>
               <span className="sub">HUMANITY NOT FOUND<em className="cur" aria-hidden="true" /></span>
             </h1>
-            <p className="err">FILE NOT FOUND &nbsp;{short}</p>
-            <p className="why" lang={lc}>{L.why}</p>
-            <p className="why"><a href="/" lang={lc}>{L.home}</a></p>
-            <div className="lf">
-              <h2 lang={lc}>{L.lost}</h2>
-              <ul className="jump">
-                {ranked.map((r, i) => (
-                  <li key={r.p}><a href={r.p}><b>[{i + 1}]</b> {r.n}{i === 0 ? " (best guess)" : ""}</a><small>{r.d}</small></li>
-                ))}
-              </ul>
-              <label htmlFor="sq">Search this site</label>
-              <input id="sq" type="search" value={q} onChange={(e) => setQ(e.target.value)} />
-              {t0 && (
-                <ul className="hits" aria-live="polite">
-                  {hits.length ? hits.map((r) => <li key={r.p}><a href={r.p}>{r.n}</a></li>) : <li>No match. Try home, about or map.</li>}
-                </ul>
-              )}
-              <p className="keys">Keys: 1 2 3 jump, H home, B back, arrows move between objects.</p>
-            </div>
+            <p className="err">404 // MISSING FILE: LAST_MESSAGE.DAT</p>
+            <p className="why recovery-instruction">Inspect the five surviving objects to rebuild the missing file.</p>
             <p className="say" role="status" aria-live="polite" key={line}>&gt; {line}</p>
             <div className="dat">
-              <div>HUMANITY.DAT [{"▮".repeat(count)}{"▯".repeat(5 - count)}] {count}/5 RECOVERED</div>
+              <div>LAST_MESSAGE.DAT [{"▮".repeat(count)}{"▯".repeat(5 - count)}] {count}/5 FRAGMENTS RECOVERED</div>
               <div className="msg" aria-label={`${count} of 5 fragments recovered`}>{mask}</div>
             </div>
             {done ? (
               <div className="fin">
-                <p>{`...OH. YOU’RE STILL HERE.`}</p>
-                <p className="final-message">WE LEFT THE LIGHT ON FOR WHOEVER COMES NEXT.</p>
-                <div className="cert" role="group" aria-label="Certificate"><b>HUMAN #1</b><span>LAST ONE ONLINE</span><span>Lost at {short}</span></div>
-                <p>WAYBACK.LNK RESTORED. THE PAGE YOU WANTED IS PROBABLY HERE:</p>
-                <a className="go" href={ranked[0].p}>Take me to {ranked[0].n}</a>
-                <a href="/">Go home</a>
-                <button type="button" onClick={copyCert}>Copy my certificate</button>
-                <button type="button" onClick={() => setLine("THANK YOU. 1 USER ONLINE.")}>Keep me company</button>
-                <button type="button" onClick={reset}>Play again</button>
+                <p className="recovered-label">FILE RECOVERY COMPLETE // 100%</p>
+                <section className="recovered-file" aria-label="Recovered file LAST_MESSAGE.DAT">
+                  <div className="recovered-file-head">C:\\RECOVERED\\LAST_MESSAGE.DAT</div>
+                  <p className="final-message">WE LEFT THE LIGHT ON FOR WHOEVER COMES NEXT.</p>
+                  <span className="file-stamp">STATUS: RESTORED &nbsp; // &nbsp; 5/5 FRAGMENTS VERIFIED</span>
+                </section>
+                <a className="go root-action" href="/">RETURN TO ROOT DIRECTORY</a>
+                <button type="button" onClick={reset}>Recover again</button>
               </div>
             ) : (
               <div className="acts">
@@ -329,19 +258,6 @@ export default function Desk() {
                 <button type="button" className="reset-control" onClick={reset} lang={lc}>{L.reset}</button>
               </div>
             )}
-            <div className="tools"><button type="button" onClick={() => setGb((v) => !v)} aria-expanded={gb}>Guestbook</button></div>
-            {gb && (
-              <div className="gb">
-                <p className="how">Leave a note for the next lost visitor. Your notes stay on this device.</p>
-                <label htmlFor="gbn">Your note (80 characters)</label>
-                <div className="gbrow">
-                  <input id="gbn" maxLength={80} value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={(e) => e.key === "Enter" && saveNote()} />
-                  <button type="button" onClick={saveNote}>Save note</button>
-                </div>
-                <ul>{[...notes, ...SEEDS].map((n, i) => <li key={i}>{n}</li>)}</ul>
-              </div>
-            )}
-            <p className="st">POWER: ONE WINDOW OF SUNLIGHT &nbsp; USERS ONLINE: 1 (YOU?)<br />UPTIME 10,957 DAYS {pad(Math.floor(t / 3600) % 24)}:{pad(Math.floor(t / 60) % 60)}:{pad(t % 60)}</p>
           </div>
         </section>
         {obj("calendar", "cal", <Calendar />)}
