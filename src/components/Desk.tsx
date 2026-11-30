@@ -85,7 +85,7 @@ export default function Desk() {
   const path = usePath();
   const [found, setFound] = useState<Partial<Record<Id, boolean>>>({});
   const [line, setLine] = useState("I THINK SOMEONE FORGOT TO TURN ME OFF.");
-  const [hint, setHint] = useState<Id | null>(null);
+  const [fileOpened, setFileOpened] = useState(false);
   const [off, setOff] = useState(false);
   const [lang, setLang] = useState<Lang>("en");
   const [snd, setSnd] = useState(false);
@@ -146,14 +146,12 @@ export default function Desk() {
     }
     const expected = ORDER[count];
     if (id !== expected) {
-      setHint(null);
       setLine("WRONG CLUE! READ CLUE.");
       beep(180, 0.16, 0, "sawtooth");
       return;
     }
     const nextCount = count + 1;
     setFound((f) => ({ ...f, [id]: true }));
-    setHint(null);
     setLine(CLUES[id].clue);
     if (nextCount === 5) [523, 659, 784, 1047].forEach((f, i) => beep(f, 0.18, i * 0.13));
     else { beep(660, 0.08); beep(880, 0.1, 0.09); }
@@ -161,11 +159,9 @@ export default function Desk() {
   const giveHint = () => {
     const n = ORDER.find((i) => !found[i]);
     if (!n) return setLine("NOTHING LEFT TO FIND. EXCEPT THE WAY HOME.");
-    setHint(n); setLine(CLUES[n].hint); beep(300, 0.1);
-    if (!reduce.current) look(...CLUES[n].look);
-    setTimeout(() => setHint(null), 4000);
+    setLine(CLUES[n].hint); beep(300, 0.1);
   };
-  const reset = () => { setFound({}); setHint(null); setLine("I THINK SOMEONE FORGOT TO TURN ME OFF."); };
+  const reset = () => { setFound({}); setFileOpened(false); setLine("I THINK SOMEONE FORGOT TO TURN ME OFF."); };
   const back = () => (window.history.length > 1 ? window.history.back() : window.location.assign("/"));
   const powerOff = () => { setOff(true); beep(400, 0.2); beep(200, 0.3, 0.2); beep(90, 0.5, 0.45, "sawtooth"); setTimeout(() => window.location.assign("/"), reduce.current ? 1200 : 2600); };
 
@@ -182,7 +178,7 @@ export default function Desk() {
     if (sndOn.current) { ac.current = ac.current || new AudioContext(); ac.current.resume(); beep(220, 0.15); beep(440, 0.15, 0.13); }
   };
   const obj = (id: Id, cls: string, art: React.ReactNode) => (
-    <button type="button" className={`obj ${cls}${found[id] ? " got" : ""}${hint === id ? " hint" : ""}`} onClick={() => open(id)}
+    <button type="button" className={`obj ${cls}${found[id] ? " got" : ""}`} onClick={() => open(id)}
       aria-label={`Inspect the ${CLUES[id].name}${found[id] ? " (fragment recovered)" : ""}`}>
       {art}<span className="lab">{CLUES[id].name}{found[id] ? " ✓" : ""}</span>
     </button>
@@ -236,11 +232,14 @@ export default function Desk() {
             {done ? (
               <div className="fin">
                 <p className="recovered-label">FILE RECOVERY COMPLETE // 100%</p>
-                <section className="recovered-file" aria-label="Recovered file LAST_MESSAGE.DAT">
-                  <div className="recovered-file-head">C:\RECOVERED\LAST_MESSAGE.DAT</div>
-                  <p className="final-message">WE LEFT THE LIGHT ON FOR WHOEVER COMES NEXT.</p>
+                <button type="button" className="recovered-file file-button" onClick={() => { setFileOpened(true); setLine("LAST_MESSAGE.DAT OPENED. A MESSAGE WAS LEFT FOR YOU."); beep(740, 0.12); }} aria-expanded={fileOpened}>
+                  <span className="recovered-file-head">▣ &nbsp; C:\RECOVERED\LAST_MESSAGE.DAT</span>
+                  <span className="file-open-prompt">{fileOpened ? "FILE OPENED" : "CLICK TO OPEN RECOVERED FILE"}</span>
                   <span className="file-stamp">STATUS: RESTORED &nbsp; // &nbsp; 5/5 FRAGMENTS VERIFIED</span>
-                </section>
+                </button>
+                {fileOpened && <section className="recovered-message" aria-label="Contents of LAST_MESSAGE.DAT">
+                  <p className="final-message">WE LEFT THE LIGHT ON FOR WHOEVER COMES NEXT.</p>
+                </section>}
                 <a className="go root-action" href="/">RETURN TO ROOT DIRECTORY</a>
                 <button type="button" onClick={reset}>Recover again</button>
               </div>
