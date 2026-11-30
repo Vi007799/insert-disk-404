@@ -183,7 +183,7 @@ export default function Desk() {
     const expected = ORDER[count];
     if (id !== expected) {
       setHint(null);
-      setLine("WRONG CLUE! TRY ANOTHER OBJECT.");
+      setLine("WRONG CLUE! READ CLUE.");
       beep(180, 0.16, 0, "sawtooth");
       return;
     }
