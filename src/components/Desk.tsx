@@ -306,7 +306,7 @@ export default function Desk() {
             {done ? (
               <div className="fin">
                 <p>{`...OH. YOU’RE STILL HERE.`}</p>
-                <p>WE LEFT THE LIGHT ON FOR WHOEVER COMES NEXT.</p>
+                <p className="final-message">WE LEFT THE LIGHT ON FOR WHOEVER COMES NEXT.</p>
                 <div className="cert" role="group" aria-label="Certificate"><b>HUMAN #1</b><span>LAST ONE ONLINE</span><span>Lost at {short}</span></div>
                 <p>WAYBACK.LNK RESTORED. THE PAGE YOU WANTED IS PROBABLY HERE:</p>
                 <a className="go" href={ranked[0].p}>Take me to {ranked[0].n}</a>
