@@ -176,9 +176,22 @@ export default function Desk() {
     look(c(e.clientX - (r.left + r.width / 2)), c(e.clientY - (r.top + r.height / 2)));
   };
   const open = (id: Id) => {
-    const n = found[id] ? count : count + 1;
-    setFound((f) => ({ ...f, [id]: true })); setHint(null); setLine(CLUES[id].clue);
-    if (n === 5 && !found[id]) [523, 659, 784, 1047].forEach((f, i) => beep(f, 0.18, i * 0.13));
+    if (found[id]) {
+      setLine("FRAGMENT ALREADY RECOVERED. FIND THE NEXT ONE.");
+      return;
+    }
+    const expected = ORDER[count];
+    if (id !== expected) {
+      setHint(expected);
+      setLine(`SEQUENCE LOCKED. ${CLUES[expected].hint}`);
+      beep(180, 0.16, 0, "sawtooth");
+      return;
+    }
+    const nextCount = count + 1;
+    setFound((f) => ({ ...f, [id]: true }));
+    setHint(null);
+    setLine(CLUES[id].clue);
+    if (nextCount === 5) [523, 659, 784, 1047].forEach((f, i) => beep(f, 0.18, i * 0.13));
     else { beep(660, 0.08); beep(880, 0.1, 0.09); }
   };
   const giveHint = () => {
