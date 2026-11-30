@@ -10,8 +10,8 @@
 Humanity is gone. This is the last desktop computer in the world still running: a 1997 family PC on one window of sunlight. A missing page lands in its room. The machine thinks you might be the last human, and it needs your help to recover its last message.
 
 ## How to play
-- Inspect the five objects (calendar, mug, floppy disk, keyboard, plant) to recover the fragments of HUMANITY.DAT.
-- The Hint and Reset buttons help you. Finishing lights the room and restores the way back.
+- Inspect the five objects in the hinted order — calendar, mug, floppy disk, keyboard, then plant — to recover the fragments of HUMANITY.DAT. Clicking an object out of order does not reveal its clue or fragment; it points you to the next required object.
+- The Hint button identifies the next object in sequence. Reset starts the recovery sequence over. Finishing lights the room and restores the way back.
 - Keys: Tab and Enter, arrow keys to move between objects, 1 2 3 to jump to a suggested page, H for home, B for back.
 
 ## Helping a lost visitor
